@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f5efe4;
+  --fg: #10100f;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #10100f;
+  --fg: #f5efe4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  cursor: crosshair;
+}
+
+::selection {
+  background: #c7a35b;
+  color: #10100f;
+}
+
+.glass {
+  background: rgba(245, 239, 228, 0.72);
+  border: 1px solid rgba(199, 163, 91, 0.22);
+  box-shadow: 0 20px 80px rgba(16, 16, 15, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.dark .glass {
+  background: rgba(16, 16, 15, 0.68);
+  border-color: rgba(199, 163, 91, 0.24);
+}
+
+.noise:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  z-index: 60;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.scanline {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(199, 163, 91, 0.18),
+    transparent
+  );
+  animation: scan 4s ease-in-out infinite;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.room-grid {
+  background-image:
+    linear-gradient(rgba(199, 163, 91, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 163, 91, 0.08) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.aurora-sheen {
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(255, 244, 217, 0.12) 28%, transparent 48%),
+    linear-gradient(240deg, transparent 10%, rgba(184, 118, 63, 0.16) 46%, transparent 72%);
+  animation: sheen 9s ease-in-out infinite alternate;
+}
+
+.premium-border {
+  position: relative;
+}
+
+.premium-border:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(245, 239, 228, 0.44), rgba(199, 163, 91, 0.08), rgba(184, 118, 63, 0.5));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.magnetic-card {
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease;
+}
+
+.magnetic-card:hover {
+  transform: translateY(-10px) perspective(900px) rotateX(2deg) rotateY(-2deg);
+  box-shadow: 0 28px 90px rgba(199, 163, 91, 0.22);
+}
+
+.reveal-mask {
+  clip-path: inset(0 0 0 0 round 32px);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-120%);
+  }
+  50% {
+    transform: translateY(120%);
+  }
+  100% {
+    transform: translateY(120%);
+  }
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-6%) translateY(-3%) scale(1.02);
+    opacity: 0.55;
+  }
+  to {
+    transform: translateX(7%) translateY(4%) scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
